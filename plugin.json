@@ -1,0 +1,102 @@
+{
+  "tesserae_compat": "1.x",
+  "name": "Jellyfish",
+  "version": "0.1.0",
+  "kind": "widget",
+  "description": "Full-bleed deep-water bloom of jellyfish drawn like a natural-history plate: translucent bells with radial canals and scalloped margins, frilled oral arms and long fine tentacles that trail the path each animal has swum. Moon jellies, sea nettles, crystal jellies and lion's manes drift upward at varied depths under light shafts and marine snow. The bloom is a closed-form function of the seed and the clock, so every refresh finds each jelly a little further on, and in live mode they pulse and swim. Ten palettes from abyssal blue and bioluminescence to a cream engraved plate, 1-bit ink and its white-on-black negative, grayscale and BWRY, with a no-gradient mode for clean e-ink dithering.",
+  "icon": "ph-drop",
+  "supports": {
+    "sizes": ["xs", "sm", "md", "lg"]
+  },
+  "cell_options": [
+    {
+      "name": "palette",
+      "type": "select",
+      "label": "Palette",
+      "default": "abyss",
+      "choices": [
+        { "value": "abyss", "label": "Abyss (deep blue, luminous)" },
+        { "value": "lagoon", "label": "Lagoon teal" },
+        { "value": "biolume", "label": "Bioluminescence (near-black)" },
+        { "value": "coral", "label": "Coral" },
+        { "value": "aquarium", "label": "Aquarium (cobalt, amber jellies)" },
+        { "value": "plate", "label": "Plate (cream paper, coloured engraving)" },
+        { "value": "ink", "label": "Ink (black line on white, 1-bit friendly)" },
+        { "value": "negative", "label": "Ink negative (white on black)" },
+        { "value": "gray", "label": "Grayscale" },
+        { "value": "bwry", "label": "BWRY (tag panels)" }
+      ]
+    },
+    {
+      "name": "count",
+      "type": "select",
+      "label": "Bloom",
+      "default": "some",
+      "choices": [
+        { "value": "few", "label": "Few" },
+        { "value": "some", "label": "Some" },
+        { "value": "many", "label": "Many" }
+      ]
+    },
+    {
+      "name": "species",
+      "type": "select",
+      "label": "Species",
+      "default": "mixed",
+      "choices": [
+        { "value": "mixed", "label": "Mixed bloom" },
+        { "value": "moon", "label": "Moon jellies" },
+        { "value": "nettle", "label": "Sea nettles" },
+        { "value": "mane", "label": "Lion's manes" }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "select",
+      "label": "Pace",
+      "default": "gentle",
+      "choices": [
+        { "value": "calm", "label": "Calm" },
+        { "value": "gentle", "label": "Gentle" },
+        { "value": "lively", "label": "Lively" }
+      ]
+    },
+    {
+      "name": "seed",
+      "type": "string",
+      "label": "Seed (same seed = same bloom)",
+      "default": ""
+    },
+    {
+      "name": "snow",
+      "type": "boolean",
+      "label": "Marine snow",
+      "default": true
+    },
+    {
+      "name": "rays",
+      "type": "boolean",
+      "label": "Light shafts",
+      "default": true
+    },
+    {
+      "name": "gradients",
+      "type": "boolean",
+      "label": "Gradients (water depth, glow, translucency)",
+      "default": true
+    }
+  ],
+  "fragments": [
+    { "id": "tile", "label": "Jellyfish tile", "w": 240, "h": 240 }
+  ],
+  "data_schema": {
+    "fields": [
+      { "name": "now_min", "type": "num", "label": "Minutes since epoch" },
+      { "name": "hour", "type": "num", "label": "Local hour" }
+    ],
+    "sample": {
+      "now_min": 29812345,
+      "hour": 13.5
+    }
+  }
+}
